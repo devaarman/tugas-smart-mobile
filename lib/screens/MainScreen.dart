@@ -39,8 +39,8 @@ class _MainScreenState extends State<MainScreen> {
             label: 'Penjualan',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.account_balance_wallet),
-            label: 'Pengeluaran',
+            icon: Icon(Icons.payment),
+            label: 'Pembayaran',
           ),
         ],
         currentIndex: _selectedIndex,

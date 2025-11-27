@@ -1,24 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/providers.dart';
-import '../components/custom_card.dart';
 import '../constants.dart';
 import '../models/Item.dart';
 import 'AddSaleScreen.dart';
-
-class Product {
-  final String imageUrl;
-  final String name;
-  final double price;
-  final double rating;
-
-  const Product({
-    required this.imageUrl,
-    required this.name,
-    required this.price,
-    required this.rating,
-  });
-}
 
 class SalesScreen extends StatefulWidget {
   const SalesScreen({super.key});
@@ -31,16 +14,57 @@ class _SalesScreenState extends State<SalesScreen> {
   bool _isSearching = false;
   final TextEditingController _searchController = TextEditingController();
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final itemsProvider = context.read<ItemsProvider>();
-      if (itemsProvider.items.isEmpty && !itemsProvider.isLoading) {
-        itemsProvider.fetchItems();
-      }
-    });
-  }
+  List<Item> foodItems = [
+    Item(
+      id: null,
+      name: 'Nasi Goreng',
+      type: 'makanan',
+      sellingPrice: 25000,
+      purchasePrice: 15000,
+      stock: 20,
+    ),
+    Item(
+      id: null,
+      name: 'Ayam Bakar',
+      type: 'makanan',
+      sellingPrice: 30000,
+      purchasePrice: 18000,
+      stock: 15,
+    ),
+    Item(
+      id: null,
+      name: 'Sate Ayam',
+      type: 'makanan',
+      sellingPrice: 20000,
+      purchasePrice: 12000,
+      stock: 25,
+    ),
+    Item(
+      id: null,
+      name: 'Bakso',
+      type: 'makanan',
+      sellingPrice: 15000,
+      purchasePrice: 9000,
+      stock: 30,
+    ),
+    Item(
+      id: null,
+      name: 'Mie Goreng',
+      type: 'makanan',
+      sellingPrice: 18000,
+      purchasePrice: 11000,
+      stock: 18,
+    ),
+    Item(
+      id: null,
+      name: 'Rendang',
+      type: 'makanan',
+      sellingPrice: 35000,
+      purchasePrice: 25000,
+      stock: 12,
+    ),
+  ];
+
 
   @override
   void dispose() {
@@ -50,26 +74,11 @@ class _SalesScreenState extends State<SalesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<ItemsProvider>(
-      builder: (context, itemsProvider, child) {
-        return Scaffold(
-          backgroundColor: const Color.fromARGB(255, 93, 166, 229),
-          appBar: _buildAppBar(),
-          body: _buildBody(itemsProvider),
-        );
-      },
+    return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 93, 166, 229),
+      appBar: _buildAppBar(),
+      body: _buildBody(),
     );
-  }
-
-  void _handleError(SalesProvider salesProvider) {
-    if (salesProvider.error != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to load sales: ${salesProvider.error}')),
-        );
-        salesProvider.clearError();
-      });
-    }
   }
 
   PreferredSizeWidget _buildAppBar() {
@@ -118,39 +127,19 @@ class _SalesScreenState extends State<SalesScreen> {
     );
   }
 
-  Widget _buildBody(ItemsProvider itemsProvider) {
-    if (itemsProvider.isLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    if (itemsProvider.items.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.inventory, size: 64, color: Colors.grey),
-            const SizedBox(height: 16),
-            const Text('Tidak ada produk'),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () => context.read<ItemsProvider>().fetchItems(),
-              child: const Text('Refresh'),
-            ),
-          ],
-        ),
-      );
-    }
+  Widget _buildBody() {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: MediaQuery.of(context).size.width > 600 ? 3 : 2,
+          crossAxisCount: 3,
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
-          childAspectRatio: 0.75,
+          childAspectRatio: 0.8,
         ),
-        itemCount: itemsProvider.items.length,
+        itemCount: foodItems.length,
         itemBuilder: (context, index) {
-          final item = itemsProvider.items[index];
+          final item = foodItems[index];
           return ProductCard(item: item);
         },
       ),
@@ -162,6 +151,25 @@ class ProductCard extends StatelessWidget {
   final Item item;
 
   const ProductCard({super.key, required this.item});
+
+  ImageProvider _getImageProvider(Item item) {
+    switch (item.name) {
+      case 'Nasi Goreng':
+        return const AssetImage('assets/images/nasi_goreng.jpg');
+      case 'Bakso':
+        return NetworkImage('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=150&h=150&fit=crop');
+      case 'Ayam Bakar':
+        return NetworkImage('https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=150&h=150&fit=crop');
+      case 'Sate Ayam':
+        return NetworkImage('https://images.unsplash.com/photo-1529042410759-befb1204b468?w=150&h=150&fit=crop');
+      case 'Mie Goreng':
+        return NetworkImage('https://images.unsplash.com/photo-1585032226651-759b368d7246?w=150&h=150&fit=crop');
+      case 'Rendang':
+        return NetworkImage('https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=150&h=150&fit=crop');
+      default:
+        return NetworkImage('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +188,7 @@ class ProductCard extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
                 image: DecorationImage(
-                  image: NetworkImage('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop'),
+                  image: _getImageProvider(item),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -198,7 +206,7 @@ class ProductCard extends StatelessWidget {
                   Text(
                     item.name,
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF1F2937),
                     ),

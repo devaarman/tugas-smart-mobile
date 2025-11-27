@@ -4,6 +4,7 @@ import '../models/models.dart';
 import '../providers/providers.dart';
 import '../components/components.dart';
 import 'BarcodeScannerScreen.dart';
+import 'PaymentMethodScreen.dart';
 
 class AddSaleScreen extends StatefulWidget {
   const AddSaleScreen({super.key});
@@ -125,9 +126,23 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
       return;
     }
 
+    // Navigate to payment method selection
+    final selectedPaymentMethod = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PaymentMethodScreen(totalAmount: _totalAmount),
+      ),
+    );
+
+    if (selectedPaymentMethod == null) {
+      // User cancelled payment method selection
+      return;
+    }
+
     final sale = Sale(
       transactionDate: DateTime.now().toIso8601String().split('T')[0],
       totalAmount: _totalAmount,
+      paymentMethod: selectedPaymentMethod,
       items: _cartItems.map((cartItem) =>
         SaleItem(
           itemId: cartItem.item.id!,

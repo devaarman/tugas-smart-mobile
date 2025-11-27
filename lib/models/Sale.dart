@@ -30,6 +30,7 @@ class Sale {
   final int? id;
   final String transactionDate;
   final double totalAmount;
+  final String paymentMethod;
   final List<SaleItem>? items;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -38,6 +39,7 @@ class Sale {
     this.id,
     required this.transactionDate,
     required this.totalAmount,
+    this.paymentMethod = 'cash',
     this.items,
     this.createdAt,
     this.updatedAt,
@@ -48,6 +50,7 @@ class Sale {
       id: json['id'],
       transactionDate: json['transaction_date'],
       totalAmount: json['total_amount'].toDouble(),
+      paymentMethod: json['payment_method'] ?? 'cash',
       items: json['items'] != null
           ? (json['items'] as List).map((item) => SaleItem.fromJson(item)).toList()
           : null,
@@ -60,6 +63,7 @@ class Sale {
     return {
       'transaction_date': transactionDate,
       'total_amount': totalAmount,
+      'payment_method': paymentMethod,
       'items': items?.map((item) => item.toJson()).toList(),
     };
   }

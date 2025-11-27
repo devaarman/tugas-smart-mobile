@@ -81,10 +81,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.add_card, size: 48, color: professionalBlue),
+                        Icon(Icons.payment, size: 48, color: professionalBlue),
                         const SizedBox(height: 12),
                         Text(
-                          'Add Expense',
+                          'Metode Pembayaran',
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
@@ -115,10 +115,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.account_balance_wallet, size: 48, color: professionalBlue),
+                        Icon(Icons.credit_card, size: 48, color: professionalBlue),
                         const SizedBox(height: 12),
                         Text(
-                          'Expenses',
+                          'Pembayaran',
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),

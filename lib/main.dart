@@ -29,6 +29,7 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp(
         title: 'Kasir Mini Pro',
         theme: AppTheme.lightTheme,
+        debugShowCheckedModeBanner: false,
         home: const SplashScreen(),
       ),
     );
