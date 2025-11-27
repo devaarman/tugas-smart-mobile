@@ -69,4 +69,31 @@ class ApiService {
       throw Exception('Failed to get expenses: ${response.body}');
     }
   }
+
+  Future<Sale> addSale(Sale sale) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/sales'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(sale.toJson()),
+    );
+
+    if (response.statusCode == 201) {
+      return Sale.fromJson(jsonDecode(response.body));
+    } else {
+      throw Exception('Failed to add sale: ${response.body}');
+    }
+  }
+
+  Future<List<Item>> getItems() async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/items'),
+    );
+
+    if (response.statusCode == 200) {
+      final List<dynamic> data = jsonDecode(response.body);
+      return data.map((json) => Item.fromJson(json)).toList();
+    } else {
+      throw Exception('Failed to get items: ${response.body}');
+    }
+  }
 }

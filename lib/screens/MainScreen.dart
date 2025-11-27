@@ -4,8 +4,9 @@ import 'SalesScreen.dart';
 import 'ExpensesScreen.dart';
 
 class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
   @override
-  _MainScreenState createState() => _MainScreenState();
+  State<MainScreen> createState() => _MainScreenState();
 }
 
 class _MainScreenState extends State<MainScreen> {
@@ -30,22 +31,19 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.list),
+            icon: Icon(Icons.home),
             label: 'Menu',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.point_of_sale),
+            icon: Icon(Icons.receipt_long),
             label: 'Penjualan',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart),
+            icon: Icon(Icons.account_balance_wallet),
             label: 'Pengeluaran',
           ),
         ],
         currentIndex: _selectedIndex,
-        selectedItemColor: Colors.white,
-        unselectedItemColor: Colors.grey,
-        backgroundColor: Colors.teal,
         onTap: _onItemTapped,
       ),
     );

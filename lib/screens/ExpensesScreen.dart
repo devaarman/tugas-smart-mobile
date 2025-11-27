@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/providers.dart';
+import '../components/custom_card.dart';
+import '../constants.dart';
 
 class ExpensesScreen extends StatefulWidget {
+  const ExpensesScreen({super.key});
+
   @override
-  _ExpensesScreenState createState() => _ExpensesScreenState();
+  State<ExpensesScreen> createState() => _ExpensesScreenState();
 }
 
 class _ExpensesScreenState extends State<ExpensesScreen> {
@@ -29,6 +33,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
           });
         }
         return Scaffold(
+          backgroundColor: const Color.fromARGB(255, 93, 166, 229),
           appBar: AppBar(
             title: Text('Pengeluaran'),
             actions: [
@@ -43,27 +48,58 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
             ],
           ),
           body: expensesProvider.isLoading
-              ? Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator())
               : expensesProvider.expenses.isEmpty
                   ? Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Tidak ada data'),
+                          Icon(Icons.account_balance_wallet, size: 64, color: Colors.grey),
+                          const SizedBox(height: 16),
+                          const Text('Tidak ada data pengeluaran'),
+                          const SizedBox(height: 8),
                           TextButton(
                             onPressed: () => context.read<ExpensesProvider>().fetchExpenses(),
-                            child: Text('Refresh'),
+                            child: const Text('Refresh'),
                           ),
                         ],
                       ),
                     )
                   : ListView.builder(
+                      padding: const EdgeInsets.all(16),
                       itemCount: expensesProvider.expenses.length,
                       itemBuilder: (context, index) {
                         final expense = expensesProvider.expenses[index];
-                        return ListTile(
-                          title: Text(expense.description ?? 'No description'),
-                          subtitle: Text('Amount: Rp. ${expense.amount.toStringAsFixed(0)}'),
+                        return CustomCard(
+                          margin: const EdgeInsets.only(bottom: 12),
+                          child: Row(
+                            children: [
+                              Icon(Icons.receipt, size: 40, color: professionalBlue),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      expense.description ?? 'No description',
+                                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'Amount: Rp. ${expense.amount.toStringAsFixed(0)}',
+                                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                        color: professionalBlue,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                            ],
+                          ),
                         );
                       },
                     ),

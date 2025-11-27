@@ -27,6 +27,17 @@ class SalesProvider with ChangeNotifier {
     }
   }
 
+  Future<void> addSale(Sale sale) async {
+    try {
+      final newSale = await _apiService.addSale(sale);
+      _sales.add(newSale);
+      notifyListeners();
+    } catch (e) {
+      _error = e.toString();
+      notifyListeners();
+    }
+  }
+
   void clearError() {
     _error = null;
     notifyListeners();
